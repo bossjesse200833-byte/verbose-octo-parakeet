@@ -156,7 +156,7 @@ function initAnimations() {
     });
   }, observerOptions);
 
-  document.querySelectorAll('.portfolio-card, .featured-project, .pricing-card, .schedule-card').forEach((card, index) => {
+  document.querySelectorAll('.portfolio-card, .featured-project, .pricing-card, .schedule-card, .stat-card, .skill-category, .cv-card').forEach((card, index) => {
     card.style.opacity = '0';
     card.style.transform = 'translateY(30px)';
     card.style.transition = `all 0.6s cubic-bezier(0.4, 0, 0.2, 1) ${index * 0.1}s`;
@@ -170,7 +170,7 @@ function initAnimations() {
     observer.observe(card);
   });
 
-  document.querySelectorAll('.hero, .portfolio-header, .contact, .languages-header, .pricing-header, .schedule-header').forEach((section) => {
+  document.querySelectorAll('.hero, .portfolio-header, .contact, .about-header, .skills-header, .cv-header, .pricing-header, .schedule-header, .about-text, .profile-card').forEach((section) => {
     section.style.opacity = '0';
     section.style.transform = 'translateY(20px)';
     section.style.transition = 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
@@ -272,7 +272,7 @@ async function loadPricingPlans() {
     {
       id: '1',
       name: 'Starter',
-      price: 2500,
+      price: 50,
       description: 'Perfect for small projects and MVPs',
       features: [
         'Responsive Design',
@@ -286,7 +286,7 @@ async function loadPricingPlans() {
     {
       id: '2',
       name: 'Professional',
-      price: 5000,
+      price: 200,
       description: 'Ideal for growing businesses',
       features: [
         'Everything in Starter',
@@ -301,7 +301,7 @@ async function loadPricingPlans() {
     {
       id: '3',
       name: 'Enterprise',
-      price: 10000,
+      price: 500,
       description: 'Complete solution for large projects',
       features: [
         'Everything in Professional',
@@ -324,7 +324,7 @@ async function loadPricingPlans() {
         <div class="pricing-card ${plan.is_popular ? 'popular' : ''}">
           ${popularBadge}
           <h3>${plan.name}</h3>
-          <div class="price">$${plan.price}<span>/project</span></div>
+          <div class="price">£${plan.price}<span>/project</span></div>
           <p class="pricing-description">${plan.description}</p>
           <ul class="pricing-features">
             ${features.map(feature => `<li>${feature}</li>`).join('')}
@@ -345,7 +345,7 @@ async function loadPricingPlans() {
     plans.forEach(plan => {
       const option = document.createElement('option');
       option.value = plan.id;
-      option.textContent = `${plan.name} - $${plan.price}`;
+      option.textContent = `${plan.name} - £${plan.price}`;
       planSelect.appendChild(option);
     });
   }
@@ -399,6 +399,13 @@ if (bookingForm) {
       submitBtn.textContent = originalText;
       submitBtn.disabled = false;
     }
+  });
+}
+
+const cvDownloadBtn = document.querySelector('.cv-download-btn');
+if (cvDownloadBtn) {
+  cvDownloadBtn.addEventListener('click', () => {
+    alert('CV download feature - Connect your CV file here!\n\nTo add your CV:\n1. Add your CV PDF to the project\n2. Update the button to link to your file');
   });
 }
 
